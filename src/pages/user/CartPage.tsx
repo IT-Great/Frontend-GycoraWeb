@@ -8854,7 +8854,7 @@ export default function CartPage() {
                     </div>
 
                     {/* 👇 [FITUR BARU] UI FREE POUCH LIMITED 👇 */}
-                    <div className="flex items-center justify-between pt-3 mt-3 border-t border-purple-200/50">
+                    {/* <div className="flex items-center justify-between pt-3 mt-3 border-t border-purple-200/50">
                       <div className="flex flex-col">
                         <span className="text-[11px] font-bold text-purple-800 flex items-center gap-1">
                           🎁 Free Pouch Exclusive
@@ -8870,8 +8870,8 @@ export default function CartPage() {
                         <span className="text-[10px] font-bold bg-gray-300 text-gray-500 px-2 py-1 rounded-full whitespace-nowrap">
                           Kesempatan Habis
                         </span>
-                      )}
-                    </div>
+                      )} 
+                    </div> */}
                     {/* 👆 ===================================== 👆 */}
                   </div>
                 )}
