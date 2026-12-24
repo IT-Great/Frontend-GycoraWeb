@@ -15110,7 +15110,7 @@ export default function HomePage() {
       {/* =========================================
           HERO SECTION
       ========================================= */}
-      <div className="relative w-full overflow-hidden bg-[#F4F9F6] flex flex-col md:block md:min-h-[600px]">
+      {/* <div className="relative w-full overflow-hidden bg-[#F4F9F6] flex flex-col md:block md:min-h-[600px]">
         <div className="relative w-full h-[350px] sm:h-[450px] md:absolute md:inset-0 md:h-full shrink-0">
           {heroSlides.map((slide, index) => (
             <div
@@ -15142,7 +15142,6 @@ export default function HomePage() {
             </div>
           ))}
 
-          {/* Tombol Navigasi Slider Kiri & Kanan */}
           <button
             onClick={() =>
               setCurrentSlide((prev) =>
@@ -15190,7 +15189,6 @@ export default function HomePage() {
           </button>
         </div>
 
-        {/* Konten Teks & Tombol Hero (Otomatis Hilang saat Banner Christmas Aktif) */}
         {!isChristmasBanner && (
           <div className="relative z-20 w-full px-6 pt-6 pb-12 mx-auto max-w-[1236px] sm:px-10 lg:px-16 animate-fade-in-up flex items-center md:min-h-[600px]">
             <div className="w-full text-center md:max-w-xl md:text-left">
@@ -15297,6 +15295,111 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
+          </div>
+        )}
+      </div> */}
+
+      {/* =========================================
+          HERO SECTION
+      ========================================= */}
+      <div className="relative w-full overflow-hidden bg-[#F4F9F6] flex flex-col md:block md:min-h-[600px]">
+        <div
+          className={`relative w-full md:absolute md:inset-0 md:h-full shrink-0 transition-all duration-500 ${
+            isChristmasBanner
+              ? "aspect-[16/9] sm:aspect-[2/1] md:aspect-auto"
+              : "h-[350px] sm:h-[450px]"
+          }`}
+        >
+          {heroSlides.map((slide, index) => (
+            <div
+              key={slide.id}
+              className={`absolute inset-0 w-full h-full flex justify-end transition-opacity duration-1000 ease-in-out ${
+                index === currentSlide
+                  ? "opacity-100 z-[1]"
+                  : "opacity-0 z-0 pointer-events-none"
+              }`}
+            >
+              {slide.isChristmas ? (
+                <div className="relative flex items-center justify-center w-full h-full overflow-hidden">
+                  {/* Backdrop blur halus agar tidak ada ruang kosong/bar polos di sisi kontainer */}
+                  <img
+                    src={slide.image}
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 object-cover w-full h-full scale-110 blur-2xl opacity-60"
+                  />
+                  {/* Gambar utama utuh tanpa terpotong */}
+                  <img
+                    src={slide.image}
+                    alt={slide.alt}
+                    className="relative z-10 object-contain object-center w-full h-full"
+                  />
+                </div>
+              ) : (
+                <div className="relative w-full h-full md:w-[60%]">
+                  <img
+                    src={slide.image}
+                    alt={slide.alt}
+                    className="object-cover object-[100%_top] md:object-right-top w-full h-full"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#F4F9F6] via-[#F4F9F6]/20 to-transparent md:bg-gradient-to-r md:from-[#F4F9F6] md:via-[#F4F9F6]/90 md:to-transparent md:w-1/2"></div>
+                </div>
+              )}
+            </div>
+          ))}
+
+          {/* Tombol Navigasi Slider Kiri & Kanan */}
+          <button
+            onClick={() =>
+              setCurrentSlide((prev) =>
+                prev === 0 ? heroSlides.length - 1 : prev - 1,
+              )
+            }
+            className="absolute z-30 flex items-center justify-center w-8 h-8 md:w-10 md:h-10 text-[#006A4E] transition-colors bg-white rounded-full shadow-md left-4 md:left-8 top-1/2 -translate-y-1/2 hover:bg-gray-50 focus:outline-none"
+          >
+            <svg
+              className="w-4 h-4 md:w-5 md:h-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2.5}
+                d="M15 18l-6-6 6-6"
+              />
+            </svg>
+          </button>
+
+          <button
+            onClick={() =>
+              setCurrentSlide((prev) =>
+                prev === heroSlides.length - 1 ? 0 : prev + 1,
+              )
+            }
+            className="absolute z-30 flex items-center justify-center w-8 h-8 md:w-10 md:h-10 text-[#006A4E] transition-colors bg-white rounded-full shadow-md right-4 md:right-8 top-1/2 -translate-y-1/2 hover:bg-gray-50 focus:outline-none"
+          >
+            <svg
+              className="w-4 h-4 md:w-5 md:h-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2.5}
+                d="M9 18l6-6-6-6"
+              />
+            </svg>
+          </button>
+        </div>
+
+        {/* Konten Teks & Tombol Hero (Otomatis Hilang saat Banner Christmas Aktif) */}
+        {!isChristmasBanner && (
+          <div className="relative z-20 w-full px-6 pt-6 pb-12 mx-auto max-w-[1236px] sm:px-10 lg:px-16 animate-fade-in-up flex items-center md:min-h-[600px]">
+            {/* ... pertahankan seluruh isi teks & tombol hero Anda di sini ... */}
           </div>
         )}
       </div>
