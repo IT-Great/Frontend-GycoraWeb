@@ -13579,13 +13579,15 @@ import slide3 from "/landing_page_images/hero_slide_3.jpg";
 import slide4 from "/landing_page_images/hero_slide_4.jpg";
 import slide5 from "/landing_page_images/banner_01_0.jpg";
 import slide6 from "/landing_page_images/banner_02_0.jpg";
+import slide7 from "/landing_page_images/christmas-banner-01.jpeg";
 import beforeAfterImg from "/landing_page_images/before_after.png";
 
 const heroSlides = [
-  { id: 1, image: slide5, alt: "Gycora Premium Hair Care 1" },
-  { id: 2, image: slide6, alt: "Gycora Premium Hair Care 2" },
-  { id: 3, image: slide3, alt: "Gycora Premium Hair Care 3" },
-  { id: 4, image: slide4, alt: "Gycora Premium Hair Care 4" },
+  { id: 1, image: slide7, alt: "Gycora Christmas" },
+  { id: 2, image: slide5, alt: "Gycora Premium Hair Care 1" },
+  { id: 3, image: slide6, alt: "Gycora Premium Hair Care 2" },
+  { id: 4, image: slide3, alt: "Gycora Premium Hair Care 3" },
+  { id: 5, image: slide4, alt: "Gycora Premium Hair Care 4" },
 ];
 
 const displayReviews = [
