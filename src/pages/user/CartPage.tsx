@@ -7993,7 +7993,7 @@ export default function CartPage() {
     removeCartItemOptimistically,
     updateCartItemQtyOptimistically,
     revertCartItems,
-    freePouchRemaining, // 👈 AMBIL STATE INI
+    // freePouchRemaining, // 👈 AMBIL STATE INI
   } = useCart() as any;
 
   const [localCartItems, setLocalCartItems] = useState<CartItem[]>([]);
