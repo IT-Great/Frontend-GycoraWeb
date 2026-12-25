@@ -8843,7 +8843,7 @@ export default function CartPage() {
                   </div>
                 )} */}
 
-                {/* {checkoutData.appliedBundlesCount > 0 && (
+                {checkoutData.appliedBundlesCount > 0 && (
                   <div className="flex flex-col p-4 border border-purple-200 rounded-2xl bg-purple-50">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
@@ -8853,7 +8853,8 @@ export default function CartPage() {
                       <span className="text-sm font-black text-purple-700">{checkoutData.appliedBundlesCount} {t("bundle")}</span>
                     </div>
 
-                    <div className="flex items-center justify-between pt-3 mt-3 border-t border-purple-200/50">
+                    {/* 👇 [FITUR BARU] UI FREE POUCH LIMITED 👇 */}
+                    {/* <div className="flex items-center justify-between pt-3 mt-3 border-t border-purple-200/50">
                       <div className="flex flex-col">
                         <span className="text-[11px] font-bold text-purple-800 flex items-center gap-1">
                           🎁 Free Pouch Exclusive
@@ -8870,9 +8871,10 @@ export default function CartPage() {
                           Kesempatan Habis
                         </span>
                       )} 
-                    </div>
+                    </div> */}
+                    {/* 👆 ===================================== 👆 */}
                   </div>
-                )} */}
+                )}
 
                 {/* 👇 BARIS DISKON DINAMIS 👇 */}
                 {checkoutData.dynamicDiscountDisplay > 0 && selectedIds.length > 0 && (
