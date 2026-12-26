@@ -1717,6 +1717,13 @@ export const translations: Record<string, TranslationDictionary> = {
     gc_ben_em_2: "Multiplier Poin 2x lipat",
     gc_ben_em_3: "Undangan ke VIP Gathering Gycora",
     gc_ben_em_4: "Personal Shopper Assistant",
+
+    pay_holiday_badge: "Libur Pengiriman",
+    pay_holiday_title: "Informasi Jadwal Pengiriman Libur",
+    pay_holiday_point_1: "Tanggal pengiriman terakhir sebelum libur adalah 30 Desember 2026.",
+    pay_holiday_point_2: "Tidak ada pengiriman pada tanggal 25 & 27 Desember 2026, dan pada tanggal 31 Desember 2026 sampai 3 Januari 2027.",
+    pay_holiday_point_3: "Pengiriman berlanjut pada tanggal 4 Januari 2027.",
+    pay_alert_shipping_holiday: "Pengiriman kurir sedang libur pada tanggal ini. Silakan gunakan metode pickup atau kembali saat pengiriman aktif.",
   },
   en: {
     // Nav Menu
@@ -3023,6 +3030,13 @@ export const translations: Record<string, TranslationDictionary> = {
     gc_ben_em_2: "2x Point Multiplier",
     gc_ben_em_3: "Invitation to VIP Gycora Gathering",
     gc_ben_em_4: "Personal Shopper Assistant",
+
+    pay_holiday_badge: "Libur Pengiriman",
+    pay_holiday_title: "Informasi Jadwal Pengiriman Libur",
+    pay_holiday_point_1: "Tanggal pengiriman terakhir sebelum libur adalah 30 Desember 2026.",
+    pay_holiday_point_2: "Tidak ada pengiriman pada tanggal 25 & 27 Desember 2026, dan pada tanggal 31 Desember 2026 sampai 3 Januari 2027.",
+    pay_holiday_point_3: "Pengiriman berlanjut pada tanggal 4 Januari 2027.",
+    pay_alert_shipping_holiday: "Pengiriman kurir sedang libur pada tanggal ini. Silakan gunakan metode pickup atau kembali saat pengiriman aktif.",
   },
 };
 
