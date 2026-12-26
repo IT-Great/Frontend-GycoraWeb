@@ -15886,7 +15886,7 @@ export default function PaymentPage() {
                             {/* <label
                                 className={`relative flex items-center p-6 border rounded-2xl cursor-pointer transition-all ${shippingMethod === "free" ? "border-gycora ring-1 ring-gycora bg-emerald-50/20 shadow-md" : "border-gray-200 bg-white hover:bg-gray-50"}`}
                             > */}
-                            <label
+                            {/* <label
                                 className={`relative flex items-center p-6 border rounded-2xl cursor-pointer transition-all ${shippingMethod === "biteship" ? "border-gycora ring-1 ring-gycora bg-emerald-50/20 shadow-md" : "border-gray-200 bg-white hover:bg-gray-50"}`}
                             >
                                 <input
@@ -15926,9 +15926,35 @@ export default function PaymentPage() {
                                         </p>
                                     </div>
                                 </div>
+                            </label> */}
+
+                            {/* OPSI 1: STORE PICKUP (FREE) */}
+                            <label
+                                className={`relative flex items-center p-6 border rounded-2xl cursor-pointer transition-all ${shippingMethod === "free" ? "border-gycora ring-1 ring-gycora bg-emerald-50/20 shadow-md" : "border-gray-200 bg-white hover:bg-gray-50"}`}
+                            >
+                                <input
+                                    type="radio"
+                                    value="free"
+                                    checked={shippingMethod === "free"}
+                                    onChange={() => setShippingMethod("free")}
+                                    className="w-5 h-5 border-gray-300 rounded-full text-gycora focus:ring-gycora"
+                                />
+                                <div className="flex items-center justify-between flex-grow ml-4">
+                                    <div>
+                                        <p className="text-sm font-bold tracking-wide text-gray-900 uppercase">
+                                            {t("pay_method_pickup")}
+                                        </p>
+                                        <p className="mt-1 text-xs text-gray-500">
+                                            {t("pay_method_pickup_desc")}
+                                        </p>
+                                    </div>
+                                    <p className="font-black text-gycora">
+                                        {t("pay_method_free")}
+                                    </p>
+                                </div>
                             </label>
 
-                            <label
+                            {/* <label
                                 className={`relative flex items-center p-6 border rounded-2xl cursor-pointer transition-all ${shippingMethod === "biteship" ? "border-gycora ring-1 ring-gycora bg-emerald-50/20 shadow-md" : "border-gray-200 bg-white hover:bg-gray-50"}`}
                             >
                                 <input
@@ -15943,6 +15969,36 @@ export default function PaymentPage() {
                                         <p className="text-sm font-bold tracking-wide text-gray-900 uppercase">
                                             {t("pay_method_courier")}
                                         </p>
+                                        <p className="mt-1 text-xs text-gray-500">
+                                            {t("pay_method_courier_desc")}
+                                        </p>
+                                    </div>
+                                </div>
+                            </label> */}
+
+                            {/* OPSI 2: KURIR (BITESHIP) */}
+                            <label
+                                className={`relative flex items-center p-6 border rounded-2xl cursor-pointer transition-all ${shippingMethod === "biteship" ? "border-gycora ring-1 ring-gycora bg-emerald-50/20 shadow-md" : "border-gray-200 bg-white hover:bg-gray-50"}`}
+                            >
+                                <input
+                                    type="radio"
+                                    value="biteship"
+                                    checked={shippingMethod === "biteship"}
+                                    onChange={() => setShippingMethod("biteship")}
+                                    className="w-5 h-5 border-gray-300 rounded-full text-gycora focus:ring-gycora"
+                                />
+                                <div className="flex items-center justify-between flex-grow ml-4">
+                                    <div>
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <p className="text-sm font-bold tracking-wide text-gray-900 uppercase">
+                                                {t("pay_method_courier")}
+                                            </p>
+                                            {isShippingHoliday && (
+                                                <span className="px-2 py-0.5 text-[10px] font-bold text-amber-800 uppercase bg-amber-100 border border-amber-200 rounded-full">
+                                                    {t("pay_holiday_badge")}
+                                                </span>
+                                            )}
+                                        </div>
                                         <p className="mt-1 text-xs text-gray-500">
                                             {t("pay_method_courier_desc")}
                                         </p>
@@ -16120,135 +16176,6 @@ export default function PaymentPage() {
                                     )}
                                 </div>
                             )}
-
-                            {/* <label
-                                className={`relative flex items-center p-6 border rounded-2xl cursor-pointer transition-all ${shippingMethod === "biteship" ? "border-gycora ring-1 ring-gycora bg-emerald-50/20 shadow-md" : "border-gray-200 bg-white hover:bg-gray-50"}`}
-                            >
-                                <input
-                                    type="radio"
-                                    value="biteship"
-                                    checked={shippingMethod === "biteship"}
-                                    onChange={() => setShippingMethod("biteship")}
-                                    className="w-5 h-5 border-gray-300 rounded-full text-gycora focus:ring-gycora"
-                                />
-                                <div className="flex items-center justify-between flex-grow ml-4">
-                                    <div>
-                                        <div className="flex flex-wrap items-center gap-2">
-                                            <p className="text-sm font-bold tracking-wide text-gray-900 uppercase">
-                                                {t("pay_method_courier")}
-                                            </p>
-                                            {isShippingHoliday && (
-                                                <span className="px-2 py-0.5 text-[10px] font-bold text-amber-800 uppercase bg-amber-100 border border-amber-200 rounded-full">
-                                                    {t("pay_holiday_badge")}
-                                                </span>
-                                            )}
-                                        </div>
-                                        <p className="mt-1 text-xs text-gray-500">
-                                            {t("pay_method_courier_desc")}
-                                        </p>
-                                    </div>
-                                </div>
-                            </label>
-
-                            {shippingMethod === "biteship" && (
-                                <div className="p-6 mt-4 space-y-6 bg-white border border-gray-200 rounded-3xl animate-fade-in">
-                                    <h3 className="pt-2 text-sm font-bold tracking-widest text-gray-900 uppercase border-t border-gray-100">
-                                        {t("pay_choose_courier")}
-                                    </h3>
-
-                                    {isShippingHoliday ? (
-                                        <div className="p-5 border border-amber-200 bg-amber-50 rounded-2xl">
-                                            <div className="flex items-start gap-3">
-                                                <svg
-                                                    className="w-5 h-5 mt-0.5 text-amber-600 shrink-0"
-                                                    fill="none"
-                                                    viewBox="0 0 24 24"
-                                                    stroke="currentColor"
-                                                >
-                                                    <path
-                                                        strokeLinecap="round"
-                                                        strokeLinejoin="round"
-                                                        strokeWidth="2"
-                                                        d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
-                                                    />
-                                                </svg>
-                                                <div className="space-y-2">
-                                                    <h4 className="text-sm font-extrabold text-amber-900">
-                                                        {t("pay_holiday_title")}
-                                                    </h4>
-                                                    <ol className="pl-5 space-y-1.5 text-xs font-medium leading-relaxed list-decimal text-amber-800">
-                                                        <li>{t("pay_holiday_point_1")}</li>
-                                                        <li>{t("pay_holiday_point_2")}</li>
-                                                        <li>{t("pay_holiday_point_3")}</li>
-                                                    </ol>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    ) : isLoadingRates ? (
-                                        <p className="py-4 text-sm text-center text-gray-500 animate-pulse">
-                                            {t("pay_calc_shipping")}
-                                        </p>
-                                    ) : processedShippingRates.length === 0 ? (
-                                        <p className="py-4 text-xs italic text-center text-red-500">
-                                            {t("pay_no_courier")}
-                                        </p>
-                                    ) : (
-                                        <div className="space-y-3">
-                                            {processedShippingRates.map((rate, idx) => (
-                                                <label
-                                                    key={idx}
-                                                    className={`relative flex flex-col p-4 border rounded-xl transition-all ${rate.is_disabled ? "opacity-50 bg-gray-50 pointer-events-none" : selectedRate?.company === rate.company && selectedRate?.type === rate.type ? "border-gycora bg-emerald-50/10 shadow-sm" : "border-gray-200 hover:bg-gray-50 cursor-pointer"}`}
-                                                >
-                                                    <div className="flex items-center w-full">
-                                                        <input
-                                                            type="radio"
-                                                            disabled={rate.is_disabled}
-                                                            checked={
-                                                                selectedRate?.company === rate.company &&
-                                                                selectedRate?.type === rate.type
-                                                            }
-                                                            onChange={() => setSelectedRate(rate)}
-                                                            className="w-4 h-4 border-gray-300 text-gycora focus:ring-gycora"
-                                                        />
-                                                        <div className="flex items-center flex-grow gap-4 ml-4">
-                                                            <div className="flex items-center justify-center w-12 h-12 overflow-hidden bg-white border border-gray-100 rounded-lg shrink-0">
-                                                                {!imageErrors[rate.company] &&
-                                                                    getCourierLogo(rate.company) ? (
-                                                                    <img
-                                                                        src={getCourierLogo(rate.company)!}
-                                                                        alt={rate.company}
-                                                                        className="object-contain w-full h-full p-1"
-                                                                        onError={() =>
-                                                                            handleImageError(rate.company)
-                                                                        }
-                                                                    />
-                                                                ) : (
-                                                                    <span className="text-[10px] font-black text-gray-400">
-                                                                        {rate.company.toUpperCase()}
-                                                                    </span>
-                                                                )}
-                                                            </div>
-                                                            <div>
-                                                                <p className="text-sm font-bold tracking-wide text-gray-800 uppercase">
-                                                                    {rate.company} - {rate.type}
-                                                                </p>
-                                                                <p className="text-[10px] text-gray-500 mt-0.5">
-                                                                    {rate.courier_name} ({rate.duration})
-                                                                </p>
-                                                            </div>
-                                                        </div>
-                                                        <p className="text-sm font-black text-gray-900">
-                                                            {formatCurrencyDisplay(
-                                                                convertIDRtoActiveCurrency(rate.price),
-                                                            )}
-                                                        </p>
-                                                    </div>
-                                                </label>
-                                            ))}
-                                        </div>
-                                    )}
-                                </div>
-                            )} */}
                         </div>
                     </section>
                 </div>
