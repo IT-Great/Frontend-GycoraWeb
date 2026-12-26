@@ -48,6 +48,13 @@ function AdminLoginForm() {
         // localStorage.setItem("user_token", data.access_token); // Gunakan 'user_token'
         // localStorage.setItem("user_data", JSON.stringify(data.user)); // Gunakan 'user_data'
 
+        if (data.access_policies) {
+          localStorage.setItem(
+            "admin_access_policies",
+            JSON.stringify(data.access_policies),
+          );
+        }
+
         Swal.fire({
           icon: "success",
           title: "Login Berhasil!",

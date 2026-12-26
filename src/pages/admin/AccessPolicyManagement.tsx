@@ -1304,6 +1304,16 @@ const AVAILABLE_MODULES: ModuleDefinition[] = [
     ]
   },
   {
+    key: "dynamic_promos",
+    label: "Promo Dinamis",
+    description: "Mengelola campaign promo dan diskon otomatis.",
+    actions: [
+      { key: "dynamic_promos.create", label: "Tambah Promo Dinamis" },
+      { key: "dynamic_promos.edit", label: "Ubah Promo Dinamis" },
+      { key: "dynamic_promos.delete", label: "Hapus Promo Dinamis" },
+    ],
+  },
+  {
     key: "subscribers",
     label: "Subscribers",
     description: "Mengelola data langganan email (newsletter).",

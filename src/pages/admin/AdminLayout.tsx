@@ -2049,6 +2049,42 @@ import { useState, useEffect } from "react";
 import Swal from "sweetalert2";
 import logoGycora from "../../assets/gycora_logo.png";
 import { useMessage } from "../../context/MessageContext";
+import { BASE_URL } from "../../config/api";
+
+// const DEFAULT_ACCESS_POLICIES: Record<string, string[]> = {
+//   admin: [
+//     "dashboard",
+//     "categories",
+//     "products",
+//     "stocks",
+//     "treatments",
+//     "transactions",
+//     "sales_report",
+//     "users",
+//     "messages",
+//     "business_partners",
+//     "reviews",
+//     "events",
+//     "dynamic_promos",
+//     "subscribers",
+//     "audit_logs",
+//     "coas",
+//     "transfer_receive",
+//     "suppliers",
+//     "invoices",
+//   ],
+//   gudang: ["dashboard", "categories", "products", "stocks", "transactions"],
+//   accounting: [
+//     "dashboard",
+//     "transactions",
+//     "sales_report",
+//     "coas",
+//     "transfer_receive",
+//     "suppliers",
+//     "invoices",
+//   ],
+//   cs: ["dashboard", "transactions", "users", "messages", "reviews", "subscribers"],
+// };
 
 export default function AdminLayout({
   children,
@@ -2072,104 +2108,260 @@ export default function AdminLayout({
 
   const { unreadCount, fetchUnreadMessages } = useMessage();
 
+  // useEffect(() => {
+  //   if (pathname === "/admin/login") {
+  //     setIsAuthorized(true);
+  //     return;
+  //   }
+
+  //   const token = localStorage.getItem("admin_token");
+  //   const userStr = localStorage.getItem("admin_user");
+
+  //   if (!token || !userStr) {
+  //     navigate("/admin/login", { replace: true });
+  //     return;
+  //   }
+
+  //   const user = JSON.parse(userStr);
+  //   const allowedRoles = ["admin", "superadmin", "gudang", "accounting", "cs"];
+
+  //   if (!allowedRoles.includes(user.usertype)) {
+  //     Swal.fire(
+  //       "Akses Ditolak",
+  //       "Halaman ini khusus untuk Staf Manajemen.",
+  //       "error",
+  //     );
+  //     navigate("/login", { replace: true });
+  //     return;
+  //   }
+
+  //   setAdminUser(user);
+  //   fetchUnreadMessages(); // Dipanggil pertama kali saat layout diload
+
+  //   // let currentAllowed: string[] = [];
+  //   // try {
+  //   //   const policiesStr = localStorage.getItem("admin_access_policies");
+  //   //   if (policiesStr) {
+  //   //     const policies = JSON.parse(policiesStr);
+  //   //     if (user.usertype !== "superadmin") {
+  //   //       currentAllowed = policies[user.usertype] || [];
+  //   //       setAllowedModules(currentAllowed);
+  //   //     }
+  //   //   }
+  //   // } catch (error) {
+  //   //   console.error("Gagal membaca kebijakan akses:", error);
+  //   // }
+
+  //   let currentAllowed: string[] = [];
+  //   if (user.usertype !== "superadmin") {
+  //     try {
+  //       const policiesStr = localStorage.getItem("admin_access_policies");
+  //       const policies = policiesStr ? JSON.parse(policiesStr) : null;
+  //       currentAllowed =
+  //         policies?.[user.usertype] ??
+  //         DEFAULT_ACCESS_POLICIES[user.usertype] ??
+  //         [];
+  //     } catch (error) {
+  //       console.error("Gagal membaca kebijakan akses:", error);
+  //       currentAllowed = DEFAULT_ACCESS_POLICIES[user.usertype] ?? [];
+  //     }
+  //     setAllowedModules(currentAllowed);
+  //   }
+
+  //   if (user.usertype !== "superadmin") {
+  //     const routeMap: Record<string, string> = {
+  //       "/admin/dashboard": "dashboard",
+  //       "/admin/categories": "categories",
+  //       "/admin/products": "products",
+  //       "/admin/product-stocks": "stocks",
+  //       "/admin/treatments": "treatments",
+  //       "/admin/transactions": "transactions",
+  //       "/admin/sales-report": "sales_report",
+  //       "/admin/users": "users",
+  //       "/admin/messages": "messages",
+  //       "/admin/business-partners": "business_partners",
+  //       "/admin/reviews": "reviews",
+  //       "/admin/events": "events",
+  //       // 👇 [BARU] Mendaftarkan modul dynamic_promos 👇
+  //       "/admin/dynamic-promos": "dynamic_promos",
+  //       "/admin/subscribers": "subscribers",
+  //       "/admin/audit-logs": "audit_logs",
+  //       "/admin/coas": "coas",
+  //       "/admin/transfer-receive": "transfer_receive",
+  //       "/admin/suppliers": "suppliers",
+  //       "/admin/invoices": "invoices",
+  //     };
+
+  //     let requiredModule: string | null = null;
+  //     for (const [route, module] of Object.entries(routeMap)) {
+  //       if (pathname.startsWith(route)) {
+  //         requiredModule = module;
+  //         break;
+  //       }
+  //     }
+
+  //     if (requiredModule && !currentAllowed.includes(requiredModule)) {
+  //       const orderedModules = Object.values(routeMap);
+  //       const firstAllowedModule = orderedModules.find((m) =>
+  //         currentAllowed.includes(m),
+  //       );
+
+  //       if (firstAllowedModule) {
+  //         const fallbackRoute = Object.keys(routeMap).find(
+  //           (key) => routeMap[key] === firstAllowedModule,
+  //         );
+  //         if (fallbackRoute) {
+  //           navigate(fallbackRoute, { replace: true });
+  //           return;
+  //         }
+  //       } else {
+  //         navigate("/admin/profile", { replace: true });
+  //         return;
+  //       }
+  //     }
+  //   }
+
+  //   setIsAuthorized(true);
+  // }, [pathname, navigate, fetchUnreadMessages]);
+
   useEffect(() => {
-    if (pathname === "/admin/login") {
-      setIsAuthorized(true);
-      return;
-    }
+    let isCancelled = false;
 
-    const token = localStorage.getItem("admin_token");
-    const userStr = localStorage.getItem("admin_user");
-
-    if (!token || !userStr) {
-      navigate("/admin/login", { replace: true });
-      return;
-    }
-
-    const user = JSON.parse(userStr);
-    const allowedRoles = ["admin", "superadmin", "gudang", "accounting", "cs"];
-
-    if (!allowedRoles.includes(user.usertype)) {
-      Swal.fire(
-        "Akses Ditolak",
-        "Halaman ini khusus untuk Staf Manajemen.",
-        "error",
-      );
-      navigate("/login", { replace: true });
-      return;
-    }
-
-    setAdminUser(user);
-    fetchUnreadMessages(); // Dipanggil pertama kali saat layout diload
-
-    let currentAllowed: string[] = [];
-    try {
-      const policiesStr = localStorage.getItem("admin_access_policies");
-      if (policiesStr) {
-        const policies = JSON.parse(policiesStr);
-        if (user.usertype !== "superadmin") {
-          currentAllowed = policies[user.usertype] || [];
-          setAllowedModules(currentAllowed);
-        }
-      }
-    } catch (error) {
-      console.error("Gagal membaca kebijakan akses:", error);
-    }
-
-    if (user.usertype !== "superadmin") {
-      const routeMap: Record<string, string> = {
-        "/admin/dashboard": "dashboard",
-        "/admin/categories": "categories",
-        "/admin/products": "products",
-        "/admin/product-stocks": "stocks",
-        "/admin/treatments": "treatments",
-        "/admin/transactions": "transactions",
-        "/admin/sales-report": "sales_report",
-        "/admin/users": "users",
-        "/admin/messages": "messages",
-        "/admin/business-partners": "business_partners",
-        "/admin/reviews": "reviews",
-        "/admin/events": "events",
-        // 👇 [BARU] Mendaftarkan modul dynamic_promos 👇
-        "/admin/dynamic-promos": "dynamic_promos",
-        "/admin/subscribers": "subscribers",
-        "/admin/audit-logs": "audit_logs",
-        "/admin/coas": "coas",
-        "/admin/transfer-receive": "transfer_receive",
-        "/admin/suppliers": "suppliers",
-        "/admin/invoices": "invoices",
-      };
-
-      let requiredModule: string | null = null;
-      for (const [route, module] of Object.entries(routeMap)) {
-        if (pathname.startsWith(route)) {
-          requiredModule = module;
-          break;
-        }
+    const verifyAndLoadPolicies = async () => {
+      if (pathname === "/admin/login") {
+        setIsAuthorized(true);
+        return;
       }
 
-      if (requiredModule && !currentAllowed.includes(requiredModule)) {
-        const orderedModules = Object.values(routeMap);
-        const firstAllowedModule = orderedModules.find((m) =>
-          currentAllowed.includes(m),
+      const token = localStorage.getItem("admin_token");
+      const userStr = localStorage.getItem("admin_user");
+
+      if (!token || !userStr) {
+        navigate("/admin/login", { replace: true });
+        return;
+      }
+
+      const user = JSON.parse(userStr);
+      const allowedRoles = ["admin", "superadmin", "gudang", "accounting", "cs"];
+
+      if (!allowedRoles.includes(user.usertype)) {
+        Swal.fire(
+          "Akses Ditolak",
+          "Halaman ini khusus untuk Staf Manajemen.",
+          "error",
         );
+        navigate("/login", { replace: true });
+        return;
+      }
 
-        if (firstAllowedModule) {
-          const fallbackRoute = Object.keys(routeMap).find(
-            (key) => routeMap[key] === firstAllowedModule,
+      setAdminUser(user);
+      fetchUnreadMessages();
+
+      let currentAllowed: string[] = [];
+
+      if (user.usertype !== "superadmin") {
+        let policies: Record<string, string[]> | null = null;
+
+        // 1. Coba sinkronkan data terbaru dari server
+        try {
+          const res = await fetch(`${BASE_URL}/api/admin/access-policies`, {
+            headers: {
+              Authorization: `Bearer ${token}`,
+              Accept: "application/json",
+            },
+          });
+          if (res.ok) {
+            const json = await res.json();
+            if (json?.data) {
+              policies = json.data;
+              localStorage.setItem(
+                "admin_access_policies",
+                JSON.stringify(json.data),
+              );
+            }
+          }
+        } catch (error) {
+          console.error("Gagal sinkronisasi kebijakan akses dari server:", error);
+        }
+
+        // 2. Fallback ke cache localStorage jika fetch gagal/dibatasi
+        if (!policies) {
+          try {
+            const policiesStr = localStorage.getItem("admin_access_policies");
+            if (policiesStr) {
+              policies = JSON.parse(policiesStr);
+            }
+          } catch (error) {
+            console.error("Gagal membaca kebijakan akses lokal:", error);
+          }
+        }
+
+        if (isCancelled) return;
+
+        currentAllowed = policies?.[user.usertype] || [];
+        setAllowedModules(currentAllowed);
+
+        const routeMap: Record<string, string> = {
+          "/admin/dashboard": "dashboard",
+          "/admin/categories": "categories",
+          "/admin/products": "products",
+          "/admin/product-stocks": "stocks",
+          "/admin/treatments": "treatments",
+          "/admin/transactions": "transactions",
+          "/admin/sales-report": "sales_report",
+          "/admin/users": "users",
+          "/admin/messages": "messages",
+          "/admin/business-partners": "business_partners",
+          "/admin/reviews": "reviews",
+          "/admin/events": "events",
+          "/admin/dynamic-promos": "dynamic_promos",
+          "/admin/subscribers": "subscribers",
+          "/admin/audit-logs": "audit_logs",
+          "/admin/coas": "coas",
+          "/admin/transfer-receive": "transfer_receive",
+          "/admin/suppliers": "suppliers",
+          "/admin/invoices": "invoices",
+        };
+
+        let requiredModule: string | null = null;
+        for (const [route, module] of Object.entries(routeMap)) {
+          if (pathname.startsWith(route)) {
+            requiredModule = module;
+            break;
+          }
+        }
+
+        if (requiredModule && !currentAllowed.includes(requiredModule)) {
+          const orderedModules = Object.values(routeMap);
+          const firstAllowedModule = orderedModules.find((m) =>
+            currentAllowed.includes(m),
           );
-          if (fallbackRoute) {
-            navigate(fallbackRoute, { replace: true });
+
+          if (firstAllowedModule) {
+            const fallbackRoute = Object.keys(routeMap).find(
+              (key) => routeMap[key] === firstAllowedModule,
+            );
+            if (fallbackRoute) {
+              navigate(fallbackRoute, { replace: true });
+              return;
+            }
+          } else {
+            navigate("/admin/profile", { replace: true });
             return;
           }
-        } else {
-          navigate("/admin/profile", { replace: true });
-          return;
         }
       }
-    }
 
-    setIsAuthorized(true);
+      if (!isCancelled) {
+        setIsAuthorized(true);
+      }
+    };
+
+    verifyAndLoadPolicies();
+
+    return () => {
+      isCancelled = true;
+    };
   }, [pathname, navigate, fetchUnreadMessages]);
 
   useEffect(() => {
@@ -2209,6 +2401,7 @@ export default function AdminLayout({
       if (result.isConfirmed) {
         localStorage.removeItem("admin_token");
         localStorage.removeItem("admin_user");
+        localStorage.removeItem("admin_access_policies");
         navigate("/admin/login");
       }
     });
